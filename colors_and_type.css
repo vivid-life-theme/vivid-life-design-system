@@ -176,7 +176,7 @@
   --vl-fg                 : #f5f5f5;
   --vl-fg-muted           : #d4d4d4;
   --vl-fg-subtle          : #999999;
-  --vl-fg-disabled        : #525252;
+  --vl-fg-disabled        : #8a8a8a;
   --vl-fg-faint           : #686868;
   --vl-fg-frame-dim       : #c4c4c4;
   /* border */
@@ -240,7 +240,7 @@
   --vl-fg                 : #f5f5f5;
   --vl-fg-muted           : #d4d4d4;
   --vl-fg-subtle          : #b8b8b8;
-  --vl-fg-disabled        : #737373;
+  --vl-fg-disabled        : #a1a1a1;
   --vl-fg-faint           : #8f8f8f;
   --vl-fg-frame-dim       : #b0b0b0;
   /* border */

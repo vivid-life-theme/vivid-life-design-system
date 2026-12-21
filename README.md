@@ -382,6 +382,8 @@ Background: [issue #15](https://github.com/vivid-life-theme/vivid-life-design-sy
 
 3:1 is the non-text floor, not body text's 4.5:1: **never use `fg_faint` for a label, a message, or anything a user has to read.** It is only gated on `bg` and `bg_terminal` (on Midnight's `bg_soft` it falls to 1.86:1), and the build also requires it to stay fainter than `fg_subtle` on both. On Noon it is lighter than `fg_disabled` — "faint" means the 3:1 floor, not a rung below disabled.
 
+`text.fg_disabled` is for the label of a disabled control. WCAG exempts it, but the build still holds it to 3:1 on `bg_soft`, where buttons sit, and below `fg_subtle` there. On the dark flavors that makes it well visible on `bg` (5.19:1 on Midnight), so don't use it for marks that should fade into the canvas, such as whitespace dots; those take `fg_faint`.
+
 ### Syntax token map (per flavor)
 
 Defined in `tokens.json5` as `syntax_hues` + `syntax_shade`, resolved at build time, and emitted to CSS as `--syn-*`.

@@ -1340,7 +1340,7 @@
         fg: "$palette.gray.100",
         fg_muted: "$palette.gray.300",
         fg_subtle: "#999999", // was gray.500 (#737373, 3.78:1 on bg). 6.29:1, APCA Lc 46 — the comment colour, and the luminance ceiling every dark overlay in § 3e is solved against. Outside the strict palette: gray.500 is too dark, gray.300 is fg_muted. Issue #19.
-        fg_disabled: "#525252",
+        fg_disabled: "#8a8a8a", // was #525252 (1.33:1 on bg_soft). 3.00:1 on bg_soft, where a disabled button draws its label
         fg_faint: "#686868", // 3.22:1 on bg (= bg_terminal) — see faint_text (§ 3f). Below fg_subtle (6.29:1) by ΔE 16.6. Dedicated literal: gray.500 (#737373, 3.78:1) also clears, but the rule takes the grey closest to the canvas, as border.control does. Issue #22.
         fg_frame_dim: "#c4c4c4", // 6.46:1 on the frame, 4.50:1 on the selected row — see § 3i
       },
@@ -1391,7 +1391,7 @@
         fg: "$palette.gray.100",
         fg_muted: "$palette.gray.300",
         fg_subtle: "#b8b8b8", // was #a3a3a3 (4.11:1 on bg). 5.23:1, APCA Lc 54, still ΔE 8.7 from fg_muted. Issue #19.
-        fg_disabled: "#737373",
+        fg_disabled: "#a1a1a1", // was #737373 (1.65:1 on bg_soft). 3.02:1 on bg_soft, where a disabled button draws its label
         fg_faint: "#8f8f8f", // 3.21:1 on bg (= bg_terminal) — see faint_text (§ 3f). Issue #22.
         fg_frame_dim: "#b0b0b0", // 6.72:1 on the frame, 4.54:1 on the selected row. Dimmer than fg_subtle, which is solved against bg — see § 3i
       },
