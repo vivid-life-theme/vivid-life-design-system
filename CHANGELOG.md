@@ -10,6 +10,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+### Changed
+
+- **⚠️ `text.fg_disabled` is readable on the dark flavors:** Midnight `#525252` → `#8a8a8a`, Twilight `#737373` → `#a1a1a1`. On `bg_soft`, where a disabled button draws its label, the old values reached only 1.33:1 and 1.65:1; both now clear 3:1. Dawn and Noon are unchanged (4.35:1, 4.74:1). Ports that use it for marks on `bg`, such as whitespace dots, should switch those to `fg_faint`.
+
+### Added
+
+- The build gates `fg_disabled` at 3:1 on `bg_soft` and requires it to stay dimmer than `fg_subtle` there.
+
 ### Fixed
 
 - The handoff skill's rule for text on the frame names `fg_frame_dim` for gitignored files; it still said `fg` / `fg_muted` only.

@@ -1556,6 +1556,13 @@ function check(tokens, { onPair } = {}) {
       }
     }
 
+    // fg_disabled: a disabled button's label sits on bg_soft. WCAG exempts
+    // it, but it still has to be findable — and stay below fg_subtle.
+    pair("text", `${fName}.text.fg_disabled on bg_soft`, f.text.fg_disabled, f.surface.bg_soft, 3);
+    if (contrast(f.text.fg_disabled, f.surface.bg_soft) >= contrast(f.text.fg_subtle, f.surface.bg_soft)) {
+      warns.push(`✗ ${fName}.text.fg_disabled (${f.text.fg_disabled}) is not dimmer than fg_subtle (${f.text.fg_subtle}) on bg_soft`);
+    }
+
     // App roles (§ 17), on what each is drawn on — its background, or
     // the map's surface (bg_terminal) — for every variant.
     const app = tokens.app_roles;
@@ -1970,9 +1977,19 @@ async function selfTest() {
       "an fg_faint stronger than fg_subtle is caught",
     ],
     [
-      () => has(check(mutated((t) => (t.app_roles.roles.hint.color = "fg_disabled"))), "midnight/red app_roles.hint"),
+      () => has(check(mutated((t) => (t.flavors.midnight.text.fg_disabled = "#525252"))), "midnight.text.fg_disabled on bg_soft"),
       true,
-      "a ui role below 3:1 on bg_terminal is caught (fg_disabled on Midnight: 2.29:1)",
+      "an fg_disabled below 3:1 on a button is caught (Midnight's old value: 1.33:1)",
+    ],
+    [
+      () => has(check(mutated((t) => (t.flavors.twilight.text.fg_disabled = "#b8b8b8"))), "twilight.text.fg_disabled (#b8b8b8) is not dimmer than fg_subtle"),
+      true,
+      "an fg_disabled as strong as fg_subtle is caught",
+    ],
+    [
+      () => has(check(mutated((t) => (t.app_roles.roles.hint.color = "border.default"))), "midnight/red app_roles.hint"),
+      true,
+      "a ui role below 3:1 on bg_terminal is caught (border.default on Midnight)",
     ],
     [
       () => has(check(mutated((t) => (t.app_roles.roles.message_hover.background = "overlay.selected"))), "dawn/red app_roles.message_hover: text.fg_subtle on it"),
@@ -2492,7 +2509,7 @@ async function main() {
   console.log("  border.control at 3:1 on every control surface (WCAG 1.4.11)");
   console.log("  ansi.* on bg_terminal · semantic colours on every surface");
   console.log("  shell_roles, prompt_roles and app_roles on what they're drawn on");
-  console.log("  accent_on on every accent and semantic fill · fg_faint at 3:1 on bg and bg_terminal");
+  console.log("  accent_on on every accent and semantic fill · fg_faint at 3:1 on bg and bg_terminal · fg_disabled at 3:1 on bg_soft");
   console.log("  on every frame: fg, fg_muted, fg_frame_dim, semantic colours, git roles, accent text, the selected wash · accent at 3:1 · the step from bg");
   console.log("✓ Resolved colours and overlays pass the OKLab distinctness gate.");
   console.log("✓ Shade tables, overlay recipes and role maps are well-formed.");
