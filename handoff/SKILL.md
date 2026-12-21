@@ -80,6 +80,7 @@ Ask: "What are you building — a static artifact, a theme port, or a production
 - Don't re-decide what colour a shell concept (option flag, argument, variable …), a prompt segment (git status, success character, language module) or an app's chrome (mode indicator, spinner highlight, named colour, message block) takes. Read it from `shell_roles` / `prompt_roles` / `app_roles`; if a concept you need is missing, that's a foundation gap.
 - Don't compute text-on-accent with `readableOn(accent)` or by flavor type yourself. Read `accent_on`; it is the gated value.
 - Don't use `fg_faint` for text anyone has to read. It is a 3:1 value for rules, separators and incidental hints.
+- Don't use `fg_frame_dim` off the frame. It is the grey for gitignored files in a frame-coloured sidebar and is gated nowhere else.
 
 ## Feedback
 

@@ -204,13 +204,14 @@ The light-flavor pastels are computed, not palette shades: they sit near Tailwin
 
 **Rules for ports:**
 
-- Text on the frame is `fg` or `fg_muted`. Never `fg_subtle`: it measures 3.96–4.52:1 on Midnight's frames, so inactive tab labels, sidebar descriptions and gitignored files take `fg_muted`. Normal file names in a sidebar take `fg`, so ignored ones still recede.
+- Text on the frame is `fg`, `fg_muted` or `fg_frame_dim`. Never `fg_subtle`: it measures 3.96–4.52:1 on Midnight's frames, so inactive tab labels and sidebar descriptions take `fg_muted`.
+- Gitignored files in a sidebar take `fg_frame_dim`, normal file names `fg`, so ignored ones recede. `text.fg_frame_dim` (`--vl-fg-frame-dim`) is the dimmest grey that clears 4.5:1 on the frame and on a hovered, pressed or selected row over it, for every variant: `#c4c4c4` on Midnight, `#b0b0b0` on Twilight, `#4f4f4f` on Dawn, `#464646` on Noon. It isn't a rung of the text ramp and is gated on the frame only, so don't use it elsewhere.
 - Accent-hued _text_ on the frame (a search match in a file tree) uses `frame.<variant>.accent_text`, not the accent. On Midnight-red and Midnight-orange the accent reaches only 3.42 / 4.35:1 there, so `accent_text` steps to the hue's `300`.
 - The accent itself is fine on the frame for bars, badges and indicators (≥ 3:1), except next to the selected-item wash: the accent bar of a selected row in a frame-coloured sidebar uses `accent_text`. The plain accent drops to 2.7:1 against the wash on Midnight-red and Noon-orange; `accent_text` is gated at 3:1 there.
 - A panel that hosts a terminal draws its tab row in the frame colour and the terminal in `bg_terminal`. That strip of frame is what separates terminal and editor, which share one background.
 - Controls on the frame (a search box in a sidebar) take a `bg_soft` fill; `border.control` is not gated against the frame.
 
-The build gates `fg`, `fg_muted`, the four semantic colours, every `workbench_color_roles.git` role, `accent_text` and the selected-item wash at 4.5:1 on every frame, the accent at 3:1, and the step from `bg` at `frame.min_step` (1.35:1) except on flavors in `frame.step_exempt`. Design and rationale: [frame-colours design](docs/superpowers/specs/2026-11-16-frame-colours-design.md).
+The build gates `fg`, `fg_muted`, `fg_frame_dim` (also on the hover, active and selected washes), the four semantic colours, every `workbench_color_roles.git` role, `accent_text` and the selected-item wash at 4.5:1 on every frame, the accent at 3:1, and the step from `bg` at `frame.min_step` (1.35:1) except on flavors in `frame.step_exempt`. Design and rationale: [frame-colours design](docs/superpowers/specs/2026-11-16-frame-colours-design.md).
 
 ### Overlays
 
@@ -408,7 +409,7 @@ Defined in `tokens.json5` as `syntax_hues` + `syntax_shade`, resolved at build t
 
 `primitive_type` covers `int`, `bool`, `string` and their kin where a language spells them as keywords: C# (`keyword.type`), C and C++ (`storage.type.built-in`), Java (`storage.type.primitive`) and Go (`storage.type.*.go`). They take the `type` colour, as TypeScript, Python and Rust primitives already do, so `int count` and `List<int> items` colour their types alike; the keywords around them (`if`, `return`, `static`) keep `keyword`. The `keyword` scope list ends in a bare `keyword` catch-all, so a grammar's own keyword scopes, such as Go's `func`, `var` and `struct`, never fall through to `fg`.
 
-Color targets may resolve to one of the 12 core slots, a text alias (`fg`, `fg_muted`, `fg_subtle`, `fg_disabled`), or a semantic alias (`semantic.success | .warning | .danger | .info`). Ports may override individual entries.
+Color targets may resolve to one of the 12 core slots, a text alias (`fg`, `fg_muted`, `fg_subtle`, `fg_faint`, `fg_disabled`, `fg_frame_dim`), or a semantic alias (`semantic.success | .warning | .danger | .info`). Ports may override individual entries.
 
 The token-to-hue mapping is intentionally stable across flavors so a file's "shape" reads the same whether you're in Midnight or Noon. That stability is what makes the block derivable: `syntax_hues` is the one shared map above, and a flavor contributes only which rung of each hue it picks (`syntax_shade`). `flavors.*.syntax` is generated, not hand-authored — the same pattern as [`accent_shade`](#accent-shade-ruleset) and [`ansi_shade`](#ansi-palette-per-flavor).
 
