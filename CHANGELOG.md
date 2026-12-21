@@ -10,6 +10,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+### Fixed
+
+- The handoff skill's rule for text on the frame names `fg_frame_dim` for gitignored files; it still said `fg` / `fg_muted` only.
+
 ---
 
 ## [0.15.0] - 2026-12-21
