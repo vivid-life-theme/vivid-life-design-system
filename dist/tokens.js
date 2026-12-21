@@ -9942,7 +9942,7 @@ export default {
       "modified": "semantic.info",
       "deleted": "semantic.danger",
       "untracked": "semantic.success",
-      "ignored": "comment",
+      "ignored": "fg_muted",
       "conflicting": "semantic.warning"
     },
     "bracket_pairs": [

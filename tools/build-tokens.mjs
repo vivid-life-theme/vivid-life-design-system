@@ -1598,8 +1598,8 @@ function check(tokens, { onPair } = {}) {
       pair("app_roles", `${fName} app_roles.categorical.${n}`, resolveColor(tokens, fName, v0, target), f.surface[appSurface], 4.5);
     }
 
-    // Frame (§ 3i): the text a port may put on it, the semantic colours
-    // (git decorations in a sidebar), the accent as a non-text mark,
+    // Frame (§ 3i): the text a port may put on it, the semantic colours,
+    // the git roles (file names in a sidebar), the accent as a non-text mark,
     // accent-hued text, the selected-item wash, and a lightness step
     // from bg.
     const selRole = tokens.overlay.roles.selected;
@@ -1609,6 +1609,9 @@ function check(tokens, { onPair } = {}) {
       const w = `${fName}/${hue}`;
       for (const k of ["fg", "fg_muted"]) pair("frame", `${w} text.${k} on frame`, f.text[k], fr.bg, 4.5);
       for (const [role, color] of Object.entries(f.semantic)) pair("frame", `${w} semantic.${role} on frame`, color, fr.bg, 4.5);
+      for (const [role, target] of Object.entries(tokens.workbench_color_roles.git)) {
+        pair("frame", `${w} workbench_color_roles.git.${role} on frame`, resolveColor(tokens, fName, hue, target), fr.bg, 4.5);
+      }
       pair("frame", `${w} accent on frame`, resolveAccent(tokens, fName, hue), fr.bg, tokens.control_boundary.min);
       pair("frame", `${w} frame.accent_text on frame`, fr.accent_text, fr.bg, 4.5);
       const wash = alphaOver(resolveColor(tokens, fName, hue, selRecipe.color), fr.bg, selRecipe.alpha);
@@ -2272,6 +2275,11 @@ async function selfTest() {
       "a darker dawn pastel drops the git colours below 4.5:1",
     ],
     [
+      () => has(check(mutated((t) => (t.workbench_color_roles.git.ignored = "comment"))), "midnight/yellow workbench_color_roles.git.ignored on frame"),
+      true,
+      "a git role below 4.5:1 on the frame is caught (comment on Midnight: 3.96:1)",
+    ],
+    [
       () => has(check(mutated((t) => (t.flavors.midnight.frame.red.accent_text = "#ef4444"))), "midnight/red frame.accent_text on frame"),
       true,
       "accent text below 4.5:1 on the frame is caught",
@@ -2447,7 +2455,7 @@ async function main() {
   console.log("  ansi.* on bg_terminal · semantic colours on every surface");
   console.log("  shell_roles, prompt_roles and app_roles on what they're drawn on");
   console.log("  accent_on on every accent and semantic fill · fg_faint at 3:1 on bg and bg_terminal");
-  console.log("  on every frame: fg, fg_muted, semantic colours, accent text, the selected wash · accent at 3:1 · the step from bg");
+  console.log("  on every frame: fg, fg_muted, semantic colours, git roles, accent text, the selected wash · accent at 3:1 · the step from bg");
   console.log("✓ Resolved colours and overlays pass the OKLab distinctness gate.");
   console.log("✓ Shade tables, overlay recipes and role maps are well-formed.");
   const below = rows.filter((r) => r.apcaTarget && Math.abs(apcaContrast(r.fg, r.bg)) < r.apcaTarget);
