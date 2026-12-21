@@ -10,6 +10,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+### Changed
+
+- **⚠️ `workbench_color_roles.git.ignored` is `fg_muted`, was `comment`.** Ignored files are drawn in the sidebar, which has been frame-coloured since 0.14.0, and the comment grey reaches only 3.96–4.52:1 on Midnight's frames. Ports that draw normal file names in `fg_muted` should move them to `fg`, so ignored files still recede.
+
+### Added
+
+- The build gates every `workbench_color_roles.git` role at 4.5:1 on every frame. Previously only the semantic colours were checked there, so `ignored` slipped through.
+
 ---
 
 ## [0.14.2] - 2026-11-16

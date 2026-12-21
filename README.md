@@ -204,13 +204,13 @@ The light-flavor pastels are computed, not palette shades: they sit near Tailwin
 
 **Rules for ports:**
 
-- Text on the frame is `fg` or `fg_muted`. Never `fg_subtle`: it measures 3.96–4.52:1 on Midnight's frames, so inactive tab labels and sidebar descriptions take `fg_muted`.
+- Text on the frame is `fg` or `fg_muted`. Never `fg_subtle`: it measures 3.96–4.52:1 on Midnight's frames, so inactive tab labels, sidebar descriptions and gitignored files take `fg_muted`. Normal file names in a sidebar take `fg`, so ignored ones still recede.
 - Accent-hued _text_ on the frame (a search match in a file tree) uses `frame.<variant>.accent_text`, not the accent. On Midnight-red and Midnight-orange the accent reaches only 3.42 / 4.35:1 there, so `accent_text` steps to the hue's `300`.
 - The accent itself is fine on the frame for bars, badges and indicators (≥ 3:1), except next to the selected-item wash: the accent bar of a selected row in a frame-coloured sidebar uses `accent_text`. The plain accent drops to 2.7:1 against the wash on Midnight-red and Noon-orange; `accent_text` is gated at 3:1 there.
 - A panel that hosts a terminal draws its tab row in the frame colour and the terminal in `bg_terminal`. That strip of frame is what separates terminal and editor, which share one background.
 - Controls on the frame (a search box in a sidebar) take a `bg_soft` fill; `border.control` is not gated against the frame.
 
-The build gates `fg`, `fg_muted`, the four semantic colours (git decorations), `accent_text` and the selected-item wash at 4.5:1 on every frame, the accent at 3:1, and the step from `bg` at `frame.min_step` (1.35:1) except on flavors in `frame.step_exempt`. Design and rationale: [frame-colours design](docs/superpowers/specs/2026-11-16-frame-colours-design.md).
+The build gates `fg`, `fg_muted`, the four semantic colours, every `workbench_color_roles.git` role, `accent_text` and the selected-item wash at 4.5:1 on every frame, the accent at 3:1, and the step from `bg` at `frame.min_step` (1.35:1) except on flavors in `frame.step_exempt`. Design and rationale: [frame-colours design](docs/superpowers/specs/2026-11-16-frame-colours-design.md).
 
 ### Overlays
 

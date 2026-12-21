@@ -1265,7 +1265,8 @@
   //
   // The build gates, per (flavor, variant):
   //   • fg, fg_muted and the four semantic colours ≥ 4.5:1 on the frame
-  //     (git decorations in a sidebar are semantic colours)
+  //   • every workbench_color_roles.git role ≥ 4.5:1 on the frame (file
+  //     names in a sidebar)
   //   • the accent ≥ control_boundary.min (3:1) — bars, badges and
   //     indicators, not text. Midnight-red is the tightest at 3.42:1.
   //   • accent_text ≥ 4.5:1 — accent-hued TEXT on the frame (a search
@@ -2024,7 +2025,7 @@
       modified: "semantic.info",
       deleted: "semantic.danger",
       untracked: "semantic.success",
-      ignored: "comment",
+      ignored: "fg_muted", // drawn in the sidebar, i.e. on the frame, where fg_subtle / comment is 3.96–4.52:1 on Midnight. Ports draw normal file names in fg so ignored ones still recede.
       conflicting: "semantic.warning",
     },
 
