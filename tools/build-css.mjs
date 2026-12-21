@@ -288,7 +288,7 @@ function variantBlock(tokens) {
   lines.push(
     `/* --vl-accent drives cursor, link, focus ring, fill. --vl-frame is the
    variant-coloured frame around the work areas (title bar, sidebar, tab
-   strip, status bar); text on it is --vl-fg or --vl-fg-muted, and
+   strip, status bar); text on it is --vl-fg, --vl-fg-muted or --vl-fg-frame-dim, and
    accent-hued text on it is --vl-frame-accent-text (tokens.json5 § 3i).
    Each --vl-overlay-<name> is a recipe from tokens.json5 -> overlay: a colour
    at an alpha, written as #rrggbbaa so it composites over whatever it

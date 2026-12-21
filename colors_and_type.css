@@ -178,6 +178,7 @@
   --vl-fg-subtle          : #999999;
   --vl-fg-disabled        : #525252;
   --vl-fg-faint           : #686868;
+  --vl-fg-frame-dim       : #c4c4c4;
   /* border */
   --vl-border-subtle      : #262626;
   --vl-border             : #404040;
@@ -241,6 +242,7 @@
   --vl-fg-subtle          : #b8b8b8;
   --vl-fg-disabled        : #737373;
   --vl-fg-faint           : #8f8f8f;
+  --vl-fg-frame-dim       : #b0b0b0;
   /* border */
   --vl-border-subtle      : #525252;
   --vl-border             : #171717;
@@ -304,6 +306,7 @@
   --vl-fg-subtle          : #525252;
   --vl-fg-disabled        : #737373;
   --vl-fg-faint           : #737373;
+  --vl-fg-frame-dim       : #4f4f4f;
   /* border */
   --vl-border-subtle      : #bdbdbd;
   --vl-border             : #a3a3a3;
@@ -367,6 +370,7 @@
   --vl-fg-subtle          : #525252;
   --vl-fg-disabled        : #737373;
   --vl-fg-faint           : #898989;
+  --vl-fg-frame-dim       : #464646;
   /* border */
   --vl-border-subtle      : #e5e5e5;
   --vl-border             : #d4d4d4;
@@ -418,7 +422,7 @@
 /* ── Variants — accent + overlays per (flavor, variant) ──────────── */
 /* --vl-accent drives cursor, link, focus ring, fill. --vl-frame is the
    variant-coloured frame around the work areas (title bar, sidebar, tab
-   strip, status bar); text on it is --vl-fg or --vl-fg-muted, and
+   strip, status bar); text on it is --vl-fg, --vl-fg-muted or --vl-fg-frame-dim, and
    accent-hued text on it is --vl-frame-accent-text (tokens.json5 § 3i).
    Each --vl-overlay-<name> is a recipe from tokens.json5 -> overlay: a colour
    at an alpha, written as #rrggbbaa so it composites over whatever it

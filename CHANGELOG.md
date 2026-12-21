@@ -12,10 +12,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ### Changed
 
-- **⚠️ `workbench_color_roles.git.ignored` is `fg_muted`, was `comment`.** Ignored files are drawn in the sidebar, which has been frame-coloured since 0.14.0, and the comment grey reaches only 3.96–4.52:1 on Midnight's frames. Ports that draw normal file names in `fg_muted` should move them to `fg`, so ignored files still recede.
+- **⚠️ `workbench_color_roles.git.ignored` is the new `fg_frame_dim`, was `comment`.** Ignored files are drawn in the sidebar, which has been frame-coloured since 0.14.0, and the comment grey reaches only 3.96–4.52:1 on Midnight's frames. Ports that draw normal file names in `fg_muted` should move them to `fg`, so ignored files still recede.
 
 ### Added
 
+- **`text.fg_frame_dim`** (`--vl-fg-frame-dim`): the grey for gitignored files in a sidebar, the dimmest that clears 4.5:1 on every frame and on the hover, active and selected washes over it (Midnight `#c4c4c4`, Twilight `#b0b0b0`, Dawn `#4f4f4f`, Noon `#464646`). Usable as a colour target; for the frame only.
 - The build gates every `workbench_color_roles.git` role at 4.5:1 on every frame. Previously only the semantic colours were checked there, so `ignored` slipped through.
 
 ---

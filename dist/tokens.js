@@ -1680,7 +1680,8 @@ export default {
         "fg_muted": "#d4d4d4",
         "fg_subtle": "#999999",
         "fg_disabled": "#525252",
-        "fg_faint": "#686868"
+        "fg_faint": "#686868",
+        "fg_frame_dim": "#c4c4c4"
       },
       "accent_on": "#171717",
       "border": {
@@ -3612,7 +3613,8 @@ export default {
         "fg_muted": "#d4d4d4",
         "fg_subtle": "#b8b8b8",
         "fg_disabled": "#737373",
-        "fg_faint": "#8f8f8f"
+        "fg_faint": "#8f8f8f",
+        "fg_frame_dim": "#b0b0b0"
       },
       "accent_on": "#171717",
       "border": {
@@ -5544,7 +5546,8 @@ export default {
         "fg_muted": "#404040",
         "fg_subtle": "#525252",
         "fg_disabled": "#737373",
-        "fg_faint": "#737373"
+        "fg_faint": "#737373",
+        "fg_frame_dim": "#4f4f4f"
       },
       "accent_on": "#f5f5f5",
       "border": {
@@ -7476,7 +7479,8 @@ export default {
         "fg_muted": "#404040",
         "fg_subtle": "#525252",
         "fg_disabled": "#737373",
-        "fg_faint": "#898989"
+        "fg_faint": "#898989",
+        "fg_frame_dim": "#464646"
       },
       "accent_on": "#f5f5f5",
       "border": {
@@ -9942,7 +9946,7 @@ export default {
       "modified": "semantic.info",
       "deleted": "semantic.danger",
       "untracked": "semantic.success",
-      "ignored": "fg_muted",
+      "ignored": "fg_frame_dim",
       "conflicting": "semantic.warning"
     },
     "bracket_pairs": [

@@ -279,7 +279,7 @@ export function resolveAccent(tokens, flavor, variant) {
   return hex;
 }
 
-const TEXT_ALIASES = ["fg", "fg_muted", "fg_subtle", "fg_faint", "fg_disabled"];
+const TEXT_ALIASES = ["fg", "fg_muted", "fg_subtle", "fg_faint", "fg_disabled", "fg_frame_dim"];
 
 /**
  * Resolve a colour target — the vocabulary shared by `overlay`,
@@ -291,7 +291,7 @@ const TEXT_ALIASES = ["fg", "fg_muted", "fg_subtle", "fg_faint", "fg_disabled"];
  *   accent_on           text on an accent fill (flavors.*.accent_on)
  *   hue.<hue>           <hue> at its own accent rung on this flavor
  *   <hue>.<rung>        any palette entry, e.g. "cyan.900"
- *   fg | fg_muted | fg_subtle | fg_faint | fg_disabled
+ *   fg | fg_muted | fg_subtle | fg_faint | fg_disabled | fg_frame_dim
  *   semantic.<role>     success | warning | danger | info
  *   <syntax core slot>  comment, keyword, …, punct
  *   ansi.<slot>         the flavor's 16-colour terminal palette
@@ -1155,10 +1155,11 @@ export function validateShapes(tokens) {
     }
   }
 
-  // ── accent_on, fg_faint, faint_text, emphasis_step (§ 3f, 3h) ───────
+  // ── accent_on, fg_faint, fg_frame_dim, faint_text, emphasis_step (§ 3f, 3h, 3i)
   for (const fl of flavors) {
     if (typeof tokens.flavors[fl].accent_on !== "string") errs.push(`✗ ${fl}.accent_on missing`);
     if (!tokens.flavors[fl].text?.fg_faint) errs.push(`✗ ${fl}.text.fg_faint missing`);
+    if (!tokens.flavors[fl].text?.fg_frame_dim) errs.push(`✗ ${fl}.text.fg_frame_dim missing`);
   }
   const ft = tokens.faint_text;
   if (!isObj(ft) || typeof ft.min !== "number") {
@@ -1611,6 +1612,15 @@ function check(tokens, { onPair } = {}) {
       for (const [role, color] of Object.entries(f.semantic)) pair("frame", `${w} semantic.${role} on frame`, color, fr.bg, 4.5);
       for (const [role, target] of Object.entries(tokens.workbench_color_roles.git)) {
         pair("frame", `${w} workbench_color_roles.git.${role} on frame`, resolveColor(tokens, fName, hue, target), fr.bg, 4.5);
+      }
+      // fg_frame_dim: readable on every row state, and dimmer than fg_muted.
+      const dim = f.text.fg_frame_dim;
+      pair("frame", `${w} text.fg_frame_dim on frame`, dim, fr.bg, 4.5);
+      for (const n of ["hover", "active", "selected"]) {
+        pair("frame", `${w} text.fg_frame_dim on overlay.${n} over frame`, dim, resolveOverlay(tokens, fName, hue, n, { surface: "frame" }).flat, 4.5);
+      }
+      if (contrast(dim, fr.bg) >= contrast(f.text.fg_muted, fr.bg)) {
+        warns.push(`✗ ${w} text.fg_frame_dim (${dim}) is not dimmer than fg_muted (${f.text.fg_muted}) on frame`);
       }
       pair("frame", `${w} accent on frame`, resolveAccent(tokens, fName, hue), fr.bg, tokens.control_boundary.min);
       pair("frame", `${w} frame.accent_text on frame`, fr.accent_text, fr.bg, 4.5);
@@ -2279,6 +2289,34 @@ async function selfTest() {
       true,
       "a git role below 4.5:1 on the frame is caught (comment on Midnight: 3.96:1)",
     ],
+    [() => resolveColor(real, "twilight", "red", "fg_frame_dim"), "#b0b0b0", "fg_frame_dim is a text alias"],
+    [() => has(validateShapes(mutated((t) => delete t.flavors.dawn.text.fg_frame_dim)), "dawn.text.fg_frame_dim missing"), true, "a missing fg_frame_dim is rejected"],
+    [
+      () => has(check(mutated((t) => (t.flavors.midnight.text.fg_frame_dim = "#999999"))), "midnight/yellow text.fg_frame_dim on frame"),
+      true,
+      "an fg_frame_dim below 4.5:1 on the frame is caught",
+    ],
+    // One grey step dimmer than each value: only the tightest wash fails.
+    [
+      () => has(check(mutated((t) => (t.flavors.midnight.text.fg_frame_dim = "#c3c3c3"))), "text.fg_frame_dim on overlay.selected over frame"),
+      true,
+      "midnight's fg_frame_dim is the dimmest the selected row allows",
+    ],
+    [
+      () => has(check(mutated((t) => (t.flavors.noon.text.fg_frame_dim = "#474747"))), "text.fg_frame_dim on overlay.active over frame"),
+      true,
+      "noon's fg_frame_dim is the dimmest a pressed row allows",
+    ],
+    [
+      () => has(check(mutated((t) => (t.flavors.noon.text.fg_frame_dim = "#5a5a5a"))), "text.fg_frame_dim on overlay.hover over frame"),
+      true,
+      "an fg_frame_dim below 4.5:1 on a hovered row is caught",
+    ],
+    [
+      () => has(check(mutated((t) => (t.flavors.dawn.text.fg_frame_dim = "#404040"))), "is not dimmer than fg_muted"),
+      true,
+      "an fg_frame_dim as strong as fg_muted is caught",
+    ],
     [
       () => has(check(mutated((t) => (t.flavors.midnight.frame.red.accent_text = "#ef4444"))), "midnight/red frame.accent_text on frame"),
       true,
@@ -2455,7 +2493,7 @@ async function main() {
   console.log("  ansi.* on bg_terminal · semantic colours on every surface");
   console.log("  shell_roles, prompt_roles and app_roles on what they're drawn on");
   console.log("  accent_on on every accent and semantic fill · fg_faint at 3:1 on bg and bg_terminal");
-  console.log("  on every frame: fg, fg_muted, semantic colours, git roles, accent text, the selected wash · accent at 3:1 · the step from bg");
+  console.log("  on every frame: fg, fg_muted, fg_frame_dim, semantic colours, git roles, accent text, the selected wash · accent at 3:1 · the step from bg");
   console.log("✓ Resolved colours and overlays pass the OKLab distinctness gate.");
   console.log("✓ Shade tables, overlay recipes and role maps are well-formed.");
   const below = rows.filter((r) => r.apcaTarget && Math.abs(apcaContrast(r.fg, r.bg)) < r.apcaTarget);
